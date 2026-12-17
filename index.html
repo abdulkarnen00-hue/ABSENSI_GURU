@@ -666,13 +666,13 @@
           document.getElementById('accuracyText').textContent = Math.round(accuracy);
 
           // Validasi dasar anti Mock Location
-          if (accuracy === 0) {
-            mockAnomalyFlag = true;
-            const warn = document.getElementById('gpsWarningBanner');
-            warn.innerHTML = '<i class="fa-solid fa-shield-virus mr-1"></i> Anomali GPS terdeteksi (akurasi 0m / Mock Location).';
-            warn.classList.remove('hidden');
-            return;
-          }
+          //if (accuracy === 0) {
+          //  mockAnomalyFlag = true;
+          //  const warn = document.getElementById('gpsWarningBanner');
+          //  warn.innerHTML = '<i class="fa-solid fa-shield-virus mr-1"></i> Anomali GPS terdeteksi (akurasi 0m / Mock Location).';
+          //  warn.classList.remove('hidden');
+          //  return;
+          //}
 
           // Cek lonjakan koordinat mustahil (kecepatan > 35 m/s dalam selang < 10 detik)
           if (lastValidPos) {
