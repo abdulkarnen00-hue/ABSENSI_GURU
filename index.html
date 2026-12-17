@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Presensi Guru - SMAN 1 Pabuaran</title>
+  <title>Presensi Guru - SMA Negeri 1 Pabuaran</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -35,22 +35,31 @@
     <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-4 rounded-b-3xl shadow-lg sticky top-0 z-20">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <!-- Logo Resmi SMAN 1 Pabuaran -->
+          <!-- Logo Resmi SMA Negeri 1 Pabuaran (Drive Base64 + Fallback SVG) -->
           <div class="w-12 h-12 rounded-2xl bg-white p-1 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
             <img
               id="schoolLogoImg"
               alt="Logo SMA Negeri 1 Pabuaran"
-              class="w-full h-full object-contain"
+              class="hidden w-full h-full object-contain"
               src=""
             />
+            <svg id="schoolLogoFallback" viewBox="0 0 100 100" class="w-10 h-10" aria-label="Logo SMA Negeri 1 Pabuaran">
+              <path d="M50 5 L88 19 V51 C88 73 72 87 50 95 C28 87 12 73 12 51 V19 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="5"/>
+              <path d="M50 13 L80 24 V50 C80 68 67 80 50 86 C33 80 20 68 20 50 V24 Z" fill="#1d4ed8"/>
+              <path d="M26 70 Q50 82 74 70 L70 77 Q50 88 30 77 Z" fill="#fbbf24"/>
+              <path d="M28 54 Q40 48 50 55 Q60 48 72 54 V66 Q60 60 50 67 Q40 60 28 66 Z" fill="#ffffff"/>
+              <line x1="50" y1="55" x2="50" y2="67" stroke="#1e3a8a" stroke-width="2"/>
+              <path d="M50 22 L56 36 L50 47 L44 36 Z" fill="#fbbf24"/>
+              <circle cx="50" cy="21" r="4.5" fill="#fef08a"/>
+              <text x="50" y="75" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a" font-family="sans-serif">SMAN 1</text>
+            </svg>
           </div>
-
           <div>
             <h1 id="headerSchoolName" class="text-sm font-extrabold tracking-wide leading-tight">SMA NEGERI 1 PABUARAN</h1>
             <p class="text-[11px] text-blue-200 font-medium">Sistem Presensi Guru • Serang-Banten</p>
           </div>
         </div>
-        <button onclick="openAdminLogin()" title="Panel Admin" class="bg-white/15 hover:bg-white/25 transition p-2.5 rounded-xl border border-white/20">
+        <button type="button" onclick="openAdminLogin()" title="Panel Admin" class="bg-white/15 hover:bg-white/25 transition p-2.5 rounded-xl border border-white/20">
           <i class="fa-solid fa-gear text-sm"></i>
         </button>
       </div>
@@ -80,7 +89,7 @@
             </div>
             <div>
               <p id="gpsStatusTitle" class="text-xs font-bold text-amber-900">Mengunci titik GPS akurat...</p>
-              <p id="gpsStatusDesc" class="text-[11px] text-amber-800 mt-0.5">Pastikan GPS perangkat aktif & berada di area terbuka.</p>
+              <p id="gpsStatusDesc" class="text-[11px] text-amber-800 mt-0.5">Pastikan GPS perangkat aktif &amp; berada di area terbuka.</p>
               <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] font-medium text-slate-600">
                 <span class="bg-white/80 px-2 py-0.5 rounded-full border border-slate-200">
                   Jarak: <strong id="distanceText">-</strong> m
@@ -111,19 +120,22 @@
         </button>
       </div>
 
-      <!-- Pilihan Nama/NIP Guru (Latar belakang abu-abu) -->
-<div>
-  <label class="block text-xs font-bold text-slate-700 mb-1">
-    <i class="fa-solid fa-user-tie text-blue-700 mr-1"></i> Pilih Nama / NIP Guru
-  </label>
-  <select id="guruSelect" class="w-full px-3 py-2.5 text-sm font-medium rounded-xl border border-slate-300 bg-gray-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-    <option value="">-- Memuat daftar guru... --</option>
-  </select>
-</div>
+      <!-- FORM PRESENSI -->
+      <form id="presensiForm" class="space-y-3.5" onsubmit="return false;">
+
+        <!-- Pilihan Nama/NIP Guru (Latar belakang abu-abu) -->
+        <div>
+          <label for="guruSelect" class="block text-xs font-bold text-slate-700 mb-1">
+            <i class="fa-solid fa-user-tie text-blue-700 mr-1"></i> Pilih Nama / NIP Guru
+          </label>
+          <select id="guruSelect" class="w-full px-3 py-2.5 text-sm font-medium rounded-xl border border-slate-300 bg-gray-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="">-- Memuat daftar guru... --</option>
+          </select>
+        </div>
 
         <!-- PIN Akses -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">
+          <label for="pinInput" class="block text-xs font-bold text-slate-700 mb-1">
             <i class="fa-solid fa-key text-amber-600 mr-1"></i> PIN Akses (4–6 Digit)
           </label>
           <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN guru" class="w-full px-3 py-2.5 text-sm tracking-widest font-bold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -153,16 +165,16 @@
           <div class="bg-slate-900 rounded-2xl p-2.5 shadow-inner">
             <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-black flex items-center justify-center">
               <video id="videoPreview" autoplay playsinline muted class="w-full h-full object-cover mirror"></video>
-              <canvas id="captureCanvas" class="hidden w-full h-full object-cover"></canvas>
               <img id="photoPreview" class="hidden w-full h-full object-cover" alt="Hasil Selfie">
-              <div id="cameraStatusOverlay" class="absolute inset-0 bg-black/70 text-white flex flex-col items-center justify-center text-center p-4">
-                <i class="fa-solid fa-video text-2xl mb-2 text-amber-400"></i>
+              <canvas id="captureCanvas" class="hidden"></canvas>
+
+              <!-- Overlay Status / Tombol Coba Lagi -->
+              <div id="cameraStatusOverlay" class="absolute inset-0 bg-black/75 text-white flex flex-col items-center justify-center text-center p-4 z-10">
+                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-400"></i>
                 <p class="text-xs font-semibold">Mengaktifkan kamera depan...</p>
-                <button type="button" onclick="startCamera()" class="mt-2 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">
-                  Izinkan / Aktifkan Kamera
-                </button>
               </div>
-              <span class="absolute top-2 left-2 bg-red-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+
+              <span class="absolute top-2 left-2 bg-red-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-20">
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> LIVE SELFIE
               </span>
             </div>
@@ -190,7 +202,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Pengajuan</label>
+            <label for="jenisIzinSelect" class="block text-xs font-bold text-slate-700 mb-1">Jenis Pengajuan</label>
             <select id="jenisIzinSelect" class="w-full px-3 py-2.5 text-sm font-medium rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="Izin">Izin</option>
               <option value="Sakit">Sakit</option>
@@ -199,12 +211,12 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Alasan Wajib</label>
+            <label for="keteranganIzin" class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Alasan Wajib</label>
             <textarea id="keteranganIzin" rows="3" placeholder="Contoh: Rapat koordinasi di Dinas Pendidikan Provinsi Banten" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Upload Surat Tugas / Keterangan (Opsional, Maks 3MB)</label>
+            <label for="fileIzinInput" class="block text-xs font-bold text-slate-700 mb-1">Upload Surat Tugas / Keterangan (Opsional, Maks 3MB)</label>
             <input type="file" id="fileIzinInput" accept="image/*,application/pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-800 hover:file:bg-indigo-200">
           </div>
 
@@ -231,7 +243,7 @@
     </main>
 
     <footer class="text-center text-[10px] text-slate-400 py-3 border-t border-slate-100">
-      &copy; 2026 SMAN 1 Pabuaran • Presensi GPS &amp; Live Selfie
+      &copy; 2026 SMA Negeri 1 Pabuaran • Presensi GPS &amp; Live Selfie
     </footer>
   </div>
 
@@ -242,7 +254,7 @@
         <h3 class="text-sm font-extrabold text-blue-900 flex items-center gap-2">
           <i class="fa-solid fa-shield-halved"></i> Panel Admin Sekolah
         </h3>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 p-1">
+        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 p-1">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
@@ -250,7 +262,7 @@
       <!-- Form Pengaturan -->
       <div class="space-y-3 text-xs">
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Nama Sekolah</label>
+          <label for="admNamaSekolah" class="font-bold text-slate-700 block mb-1">Nama Sekolah</label>
           <input id="admNamaSekolah" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
         </div>
 
@@ -261,22 +273,22 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Latitude Sekolah</label>
+            <label for="admLat" class="font-bold text-slate-700 block mb-1">Latitude Sekolah</label>
             <input id="admLat" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono">
           </div>
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Longitude Sekolah</label>
+            <label for="admLon" class="font-bold text-slate-700 block mb-1">Longitude Sekolah</label>
             <input id="admLon" type="number" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Radius Maksimal (Meter)</label>
+            <label for="admRadius" class="font-bold text-slate-700 block mb-1">Radius Maksimal (Meter)</label>
             <input id="admRadius" type="number" min="10" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Aturan Terlambat</label>
+            <label for="admModeTerlambat" class="font-bold text-slate-700 block mb-1">Aturan Terlambat</label>
             <select id="admModeTerlambat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
               <option value="CATAT">Catat sbg Terlambat</option>
               <option value="TOLAK">Tolak Lewat Jam Batas</option>
@@ -286,33 +298,33 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Jam Masuk Mulai</label>
+            <label for="admMasukMulai" class="font-bold text-slate-700 block mb-1">Jam Masuk Mulai</label>
             <input id="admMasukMulai" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Jam Masuk Batas</label>
+            <label for="admMasukBatas" class="font-bold text-slate-700 block mb-1">Jam Masuk Batas</label>
             <input id="admMasukBatas" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Batas Akhir Terlambat</label>
+            <label for="admAkhirTerlambat" class="font-bold text-slate-700 block mb-1">Batas Akhir Terlambat</label>
             <input id="admAkhirTerlambat" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Ganti Password Admin</label>
+            <label for="admNewPass" class="font-bold text-slate-700 block mb-1">Ganti Password Admin</label>
             <input id="admNewPass" type="password" placeholder="(Kosongkan jika tetap)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Jam Pulang Mulai</label>
+            <label for="admPulangMulai" class="font-bold text-slate-700 block mb-1">Jam Pulang Mulai</label>
             <input id="admPulangMulai" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
           <div>
-            <label class="font-bold text-slate-700 block mb-1">Jam Pulang Batas</label>
+            <label for="admPulangBatas" class="font-bold text-slate-700 block mb-1">Jam Pulang Batas</label>
             <input id="admPulangBatas" type="time" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50">
           </div>
         </div>
@@ -340,21 +352,59 @@
   <!-- AREA CETAK A4 / PDF (Hanya terlihat saat window.print()) -->
   <div id="printArea" class="hidden"></div>
 
-  // Ganti dengan URL /exec hasil deploy Code.gs Anda
-const GAS_API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_URL_EXEC_ANDA/exec';
-
-async function callGAS(action, data = {}) {
-  const res = await fetch(GAS_API_URL, {
-    method: 'POST',
-    // Wajib text/plain agar browser tidak mengirim preflight OPTIONS yang ditolak GAS
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action }, data))
-  });
-  if (!res.ok) throw new Error('HTTP Error ' + res.status);
-  return await res.json();
-}
-
+  <!-- ========================================================================= -->
+  <!-- LOGIKA UTAMA APLIKASI (API BRIDGE GITHUB PAGES + GPS + ADMIN)             -->
+  <!-- ========================================================================= -->
   <script>
+    // GANTI dengan URL /exec hasil deploy Code.gs Anda (wajib akses: Anyone)
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzeHCoyWqPDagc0saZ1Hfh29dkz0k0DmcNykiX7grF4doegCGrN1EPHIaf1_JKjqzpadA/exec';
+
+    /**
+     * Jembatan API otomatis:
+     * - Jika dibuka di GitHub Pages -> memakai fetch() POST (doPost di Code.gs)
+     * - Jika dibuka langsung di URL /exec GAS -> memakai google.script.run
+     */
+    async function callGAS(action, data = {}) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+
+          if (action === 'getInitialData') runner.getInitialData();
+          else if (action === 'getTodayLogs') runner.getTodayLogs();
+          else if (action === 'getServerTime') runner.getServerTime();
+          else if (action === 'submitAttendance') runner.submitAttendance(data.payload || {});
+          else if (action === 'verifyAdminPassword') runner.verifyAdminPassword(data.password);
+          else if (action === 'saveAdminSettings') runner.saveAdminSettings(data.payload || {});
+          else if (action === 'getMonthlyRecap') runner.getMonthlyRecap(data.monthYear, data.adminPassword);
+          else if (action === 'getSchoolLogoBase64') {
+            google.script.run
+              .withSuccessHandler(url => resolve({ success: true, dataUrl: url }))
+              .withFailureHandler(reject)
+              .getSchoolLogoBase64();
+          } else {
+            reject(new Error('Action tidak dikenal: ' + action));
+          }
+        });
+      }
+
+      if (!GAS_API_URL || GAS_API_URL.includes('GANTI_DENGAN_URL_EXEC_ANDA')) {
+        throw new Error('GAS_API_URL belum diisi. Masukkan URL /exec hasil deploy Code.gs ke dalam file index.html.');
+      }
+
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action }, data))
+      });
+
+      if (!res.ok) {
+        throw new Error('HTTP Error ' + res.status);
+      }
+      return await res.json();
+    }
+
     // =========================================================================
     // STATE APLIKASI
     // =========================================================================
@@ -362,7 +412,7 @@ async function callGAS(action, data = {}) {
     let serverOffsetMs = 0;
     let clockInterval = null;
     let settings = {
-      namaSekolah: 'SMAN 1 PABUARAN',
+      namaSekolah: 'SMA NEGERI 1 PABUARAN',
       latitude: -6.1972,
       longitude: 106.0715,
       radiusMeter: 100,
@@ -390,14 +440,13 @@ async function callGAS(action, data = {}) {
     let gpsStartTimer = null;
 
     // Camera State
-    let cameraStream = null;
     let capturedBase64 = '';
 
     // =========================================================================
     // INISIALISASI CEPAT (LOCALSTORAGE + SERVER SYNC)
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      // Load cache pengaturan untuk respon 0ms
+      // Load cache pengaturan untuk respon cepat
       try {
         const cached = localStorage.getItem(STORAGE_KEY_SETTINGS);
         if (cached) {
@@ -410,29 +459,37 @@ async function callGAS(action, data = {}) {
       const now = new Date();
       document.getElementById('rekapMonth').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
 
-      // Mulai GPS & Kamera paralel agar fast loading
+      // Mulai GPS & logo paralel agar fast loading
       startGPSWatch();
-      startCamera();
-
-      google.script.run
-        .withSuccessHandler(function(dataUrl) {
-          if (dataUrl) {
-        document.getElementById('schoolLogoImg').src = dataUrl;
-        }
-    })
-  .getSchoolLogoBase64();
+      loadSchoolLogo();
 
       // Tarik data terbaru dari server GAS
-      google.script.run
-        .withSuccessHandler(onInitialDataLoaded)
-        .withFailureHandler(err => {
+      callGAS('getInitialData')
+        .then(onInitialDataLoaded)
+        .catch(err => {
           Swal.fire('Koneksi Bermasalah', 'Gagal memuat data awal dari server: ' + err.message, 'error');
-        })
-        .getInitialData();
+        });
     });
 
+    function loadSchoolLogo() {
+      callGAS('getSchoolLogoBase64')
+        .then(res => {
+          const dataUrl = typeof res === 'string' ? res : (res && res.dataUrl ? res.dataUrl : '');
+          if (dataUrl) {
+            const img = document.getElementById('schoolLogoImg');
+            const fallback = document.getElementById('schoolLogoFallback');
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+            fallback.classList.add('hidden');
+          }
+        })
+        .catch(() => {
+          // Tetap tampilkan logo SVG fallback jika gagal memuat dari Drive
+        });
+    }
+
     function onInitialDataLoaded(res) {
-      if (!res) return;
+      if (!res || !res.settings) return;
       serverOffsetMs = res.serverTimeMs - Date.now();
       settings = res.settings;
       try {
@@ -442,7 +499,7 @@ async function callGAS(action, data = {}) {
       allGuru = res.guruList || [];
       renderGuruOptions(allGuru);
       applySettingsUI();
-      document.getElementById('serverDateText').textContent = res.serverDateFormatted;
+      document.getElementById('serverDateText').textContent = res.serverDateFormatted || '-';
       renderTodayLogs(res.todayLogs || []);
 
       startServerClock();
@@ -452,7 +509,7 @@ async function callGAS(action, data = {}) {
     }
 
     function applySettingsUI() {
-      document.getElementById('headerSchoolName').textContent = settings.namaSekolah;
+      document.getElementById('headerSchoolName').textContent = settings.namaSekolah || 'SMA NEGERI 1 PABUARAN';
       document.getElementById('radiusLimitText').textContent = settings.radiusMeter;
       document.getElementById('infoJamMasuk').textContent = settings.jamMasukMulai + ' - ' + settings.jamMasukBatas;
       document.getElementById('infoJamPulang').textContent = settings.jamPulangMulai + ' - ' + settings.jamPulangBatas;
@@ -720,92 +777,6 @@ async function callGAS(action, data = {}) {
     }
 
     // =========================================================================
-    // KAMERA LIVE SELFIE & WATERMARK CANVAS
-    // =========================================================================
-    async function startCamera() {
-      const overlay = document.getElementById('cameraStatusOverlay');
-      const video = document.getElementById('videoPreview');
-      try {
-        if (cameraStream) {
-          cameraStream.getTracks().forEach(t => t.stop());
-        }
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false
-        });
-        video.srcObject = cameraStream;
-        overlay.classList.add('hidden');
-      } catch (err) {
-        overlay.classList.remove('hidden');
-        overlay.innerHTML = '<i class="fa-solid fa-video-slash text-2xl mb-2 text-rose-400"></i>' +
-          '<p class="text-xs font-semibold">Izin kamera ditolak atau tidak tersedia.</p>' +
-          '<button type="button" onclick="startCamera()" class="mt-2 bg-blue-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Coba Lagi</button>';
-      }
-    }
-
-    function capturePhoto() {
-      const video = document.getElementById('videoPreview');
-      const canvas = document.getElementById('captureCanvas');
-      const img = document.getElementById('photoPreview');
-
-      if (!video.videoWidth) {
-        Swal.fire('Kamera Belum Siap', 'Tunggu hingga tampilan kamera aktif.', 'warning');
-        return;
-      }
-
-      const w = video.videoWidth;
-      const h = video.videoHeight;
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-
-      // Mirror image agar natural seperti kaca, tetapi teks watermark tetap terbaca normal
-      ctx.save();
-      ctx.translate(w, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(video, 0, 0, w, h);
-      ctx.restore();
-
-      // Overlay Watermark Otomatis
-      const guruSelect = document.getElementById('guruSelect');
-      const guruNama = guruSelect.selectedOptions[0]?.dataset?.nama || 'Guru';
-      const wib = getWIBParts();
-      const coordText = (currentLat !== null && currentLon !== null)
-        ? currentLat.toFixed(6) + ', ' + currentLon.toFixed(6)
-        : 'GPS Belum Terkunci';
-      const distText = currentDistance !== null ? currentDistance + ' meter' : '-';
-
-      const barH = Math.max(76, Math.round(h * 0.19));
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-      ctx.fillRect(0, h - barH, w, barH);
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold ' + Math.round(barH * 0.22) + 'px sans-serif';
-      ctx.fillText(settings.namaSekolah + ' • ' + guruNama, 12, h - barH + Math.round(barH * 0.3));
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = Math.round(barH * 0.19) + 'px monospace';
-      ctx.fillText('Waktu: ' + wib.dateStr + ' ' + wib.timeStr + ' WIB', 12, h - barH + Math.round(barH * 0.58));
-      ctx.fillText('GPS: ' + coordText + ' (Jarak: ' + distText + ')', 12, h - barH + Math.round(barH * 0.84));
-
-      // Kompres JPEG kualitas 0.7 agar ringan di jaringan seluler
-      capturedBase64 = canvas.toDataURL('image/jpeg', 0.7);
-      img.src = capturedBase64;
-      img.classList.remove('hidden');
-      video.classList.add('hidden');
-      document.getElementById('btnCapture').classList.add('hidden');
-      document.getElementById('btnRetake').classList.remove('hidden');
-    }
-
-    function retakePhoto() {
-      capturedBase64 = '';
-      document.getElementById('photoPreview').classList.add('hidden');
-      document.getElementById('videoPreview').classList.remove('hidden');
-      document.getElementById('btnCapture').classList.remove('hidden');
-      document.getElementById('btnRetake').classList.add('hidden');
-    }
-
-    // =========================================================================
     // DROPDOWN GURU & TAB
     // =========================================================================
     function renderGuruOptions(list) {
@@ -816,12 +787,6 @@ async function callGAS(action, data = {}) {
       }
       sel.innerHTML = '<option value="">-- Pilih Nama / NIP Guru --</option>' +
         list.map(g => `<option value="${g.nip}" data-nama="${g.nama}">${g.nama} (${g.nip})</option>`).join('');
-    }
-
-    function filterGuruOptions() {
-      const q = document.getElementById('guruSearch').value.toLowerCase().trim();
-      const filtered = allGuru.filter(g => g.nama.toLowerCase().includes(q) || g.nip.toLowerCase().includes(q));
-      renderGuruOptions(filtered);
     }
 
     function switchTab(mode) {
@@ -915,8 +880,8 @@ async function callGAS(action, data = {}) {
         didOpen: () => Swal.showLoading()
       });
 
-      google.script.run
-        .withSuccessHandler(res => {
+      callGAS('submitAttendance', { payload })
+        .then(res => {
           if (res.success) {
             Swal.fire({
               icon: 'success',
@@ -932,19 +897,18 @@ async function callGAS(action, data = {}) {
             Swal.fire('Presensi Ditolak', res.message, 'error');
           }
         })
-        .withFailureHandler(err => {
+        .catch(err => {
           Swal.fire('Kesalahan Server', err.message, 'error');
-        })
-        .submitAttendance(payload);
+        });
     }
 
     // =========================================================================
     // RIWAYAT PRESENSI HARI INI
     // =========================================================================
     function reloadTodayLogs() {
-      google.script.run
-        .withSuccessHandler(logs => renderTodayLogs(logs || []))
-        .getTodayLogs();
+      callGAS('getTodayLogs')
+        .then(logs => renderTodayLogs(Array.isArray(logs) ? logs : []))
+        .catch(err => console.error('Gagal memuat riwayat:', err));
     }
 
     function renderTodayLogs(logs) {
@@ -986,8 +950,8 @@ async function callGAS(action, data = {}) {
         cancelButtonText: 'Batal'
       }).then(result => {
         if (!result.isConfirmed || !result.value) return;
-        google.script.run
-          .withSuccessHandler(res => {
+        callGAS('verifyAdminPassword', { password: result.value })
+          .then(res => {
             if (!res.success) {
               Swal.fire('Akses Ditolak', res.message, 'error');
               return;
@@ -1007,7 +971,7 @@ async function callGAS(action, data = {}) {
             document.getElementById('admNewPass').value = '';
             document.getElementById('adminModal').classList.remove('hidden');
           })
-          .verifyAdminPassword(result.value);
+          .catch(err => Swal.fire('Gagal Terhubung', err.message, 'error'));
       });
     }
 
@@ -1049,8 +1013,8 @@ async function callGAS(action, data = {}) {
         batasAkhirTerlambat: document.getElementById('admAkhirTerlambat').value
       };
 
-      google.script.run
-        .withSuccessHandler(res => {
+      callGAS('saveAdminSettings', { payload })
+        .then(res => {
           if (res.success) {
             if (newPass.length >= 4) currentAdminPwd = newPass;
             settings = res.settings;
@@ -1062,7 +1026,7 @@ async function callGAS(action, data = {}) {
             Swal.fire('Gagal', res.message, 'error');
           }
         })
-        .saveAdminSettings(payload);
+        .catch(err => Swal.fire('Gagal Menyimpan', err.message, 'error'));
     }
 
     function loadAndPrintRecap() {
@@ -1072,8 +1036,8 @@ async function callGAS(action, data = {}) {
         return;
       }
       Swal.fire({ title: 'Menyusun Rekap...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
-      google.script.run
-        .withSuccessHandler(res => {
+      callGAS('getMonthlyRecap', { monthYear: month, adminPassword: currentAdminPwd })
+        .then(res => {
           Swal.close();
           if (!res.success) {
             Swal.fire('Gagal', res.message, 'error');
@@ -1122,8 +1086,228 @@ async function callGAS(action, data = {}) {
           window.print();
           area.classList.add('hidden');
         })
-        .getMonthlyRecap(month, currentAdminPwd);
+        .catch(err => {
+          Swal.close();
+          Swal.fire('Gagal Memuat Rekap', err.message, 'error');
+        });
     }
+  </script>
+
+  <!-- ========================================================================= -->
+  <!-- MODUL LIVE KAMERA PRESENSI (WEBRTC NATIVE ANDROID / DESKTOP)              -->
+  <!-- ========================================================================= -->
+  <script>
+    const PresensiCamera = (() => {
+      let stream = null;
+      let isStarting = false;
+
+      const getEls = () => ({
+        video: document.getElementById('videoPreview'),
+        canvas: document.getElementById('captureCanvas'),
+        preview: document.getElementById('photoPreview'),
+        overlay: document.getElementById('cameraStatusOverlay'),
+        btnCapture: document.getElementById('btnCapture'),
+        btnRetake: document.getElementById('btnRetake')
+      });
+
+      function showOverlay(iconClass, message, showRetryBtn = false) {
+        const { overlay } = getEls();
+        if (!overlay) return;
+        overlay.classList.remove('hidden');
+        overlay.innerHTML = `
+          <i class="${iconClass} text-2xl mb-2"></i>
+          <p class="text-xs font-semibold px-3 leading-relaxed">${message}</p>
+          ${showRetryBtn ? `
+            <button type="button" onclick="startCamera()" class="mt-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[11px] font-bold px-3.5 py-2 rounded-xl shadow transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Aktifkan / Coba Lagi
+            </button>
+          ` : ''}
+        `;
+      }
+
+      function hideOverlay() {
+        const { overlay } = getEls();
+        if (overlay) overlay.classList.add('hidden');
+      }
+
+      function stop() {
+        if (stream) {
+          stream.getTracks().forEach(track => track.stop());
+          stream = null;
+        }
+        const { video } = getEls();
+        if (video) video.srcObject = null;
+      }
+
+      async function requestStreamWithFallback() {
+        const attempts = [
+          { video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false },
+          { video: { facingMode: 'user' }, audio: false },
+          { video: true, audio: false }
+        ];
+
+        let lastError = null;
+        for (const constraints of attempts) {
+          try {
+            return await navigator.mediaDevices.getUserMedia(constraints);
+          } catch (err) {
+            lastError = err;
+            if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+              throw err;
+            }
+          }
+        }
+        throw lastError;
+      }
+
+      async function start() {
+        if (isStarting) return;
+        const { video } = getEls();
+        if (!video) return;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showOverlay(
+            'fa-solid fa-video-slash text-rose-400',
+            'Browser ini tidak mendukung akses kamera langsung. Buka link melalui Google Chrome (bukan browser bawaan WhatsApp).',
+            false
+          );
+          return;
+        }
+
+        isStarting = true;
+        showOverlay('fa-solid fa-spinner fa-spin text-amber-400', 'Menghubungkan ke kamera depan...', false);
+
+        try {
+          stop();
+          stream = await requestStreamWithFallback();
+
+          video.setAttribute('playsinline', '');
+          video.setAttribute('autoplay', '');
+          video.setAttribute('muted', '');
+          video.muted = true;
+          video.srcObject = stream;
+
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error('Timeout memuat video kamera')), 8000);
+            video.onloadedmetadata = () => {
+              clearTimeout(timeout);
+              resolve();
+            };
+            if (video.readyState >= 1) {
+              clearTimeout(timeout);
+              resolve();
+            }
+          });
+
+          await video.play();
+          hideOverlay();
+        } catch (err) {
+          console.error('PresensiCamera Error:', err);
+          let msg = 'Tidak dapat mengakses kamera. Pastikan tidak ada aplikasi lain yang memakai kamera.';
+          if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+            msg = 'Izin kamera diblokir. Ketuk ikon gembok di kiri alamat URL Chrome → Izin → Kamera → Izinkan.';
+          } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+            msg = 'Kamera tidak ditemukan pada perangkat ini.';
+          } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
+            msg = 'Kamera sedang digunakan aplikasi lain. Tutup aplikasi lain lalu coba lagi.';
+          }
+          showOverlay('fa-solid fa-video-slash text-rose-400', msg, true);
+        } finally {
+          isStarting = false;
+        }
+      }
+
+      function capture() {
+        const { video, canvas, preview, btnCapture, btnRetake } = getEls();
+        if (!stream || !video || video.readyState < 2 || !video.videoWidth) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Kamera Belum Siap',
+            text: 'Tunggu sampai gambar wajah muncul di layar kamera, lalu tekan Ambil Foto lagi.'
+          });
+          return null;
+        }
+
+        const w = video.videoWidth;
+        const h = video.videoHeight;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Mirror gambar saja agar natural seperti cermin
+        ctx.save();
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, w, h);
+        ctx.restore();
+
+        // Metadata watermark
+        const guruSelect = document.getElementById('guruSelect');
+        const guruNama = guruSelect?.selectedOptions?.[0]?.dataset?.nama || 'Guru';
+        const schoolName = settings.namaSekolah || 'SMA NEGERI 1 PABUARAN';
+        const wib = getWIBParts();
+        const coordText = (currentLat !== null && currentLon !== null)
+          ? `${currentLat.toFixed(6)}, ${currentLon.toFixed(6)}`
+          : 'GPS Belum Terkunci';
+        const distText = currentDistance !== null ? `${currentDistance} meter` : '-';
+
+        // Kotak & teks Watermark (tidak ter-mirror)
+        const barH = Math.max(76, Math.round(h * 0.2));
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fillRect(0, h - barH, w, barH);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = `bold ${Math.round(barH * 0.22)}px sans-serif`;
+        ctx.fillText(`${schoolName} • ${guruNama}`, 12, h - barH + Math.round(barH * 0.30));
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `${Math.round(barH * 0.18)}px monospace`;
+        ctx.fillText(`Waktu: ${wib.dateStr} ${wib.timeStr} WIB`, 12, h - barH + Math.round(barH * 0.58));
+        ctx.fillText(`GPS: ${coordText} (Jarak: ${distText})`, 12, h - barH + Math.round(barH * 0.84));
+
+        // Kompres JPEG kualitas 0.7
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        capturedBase64 = dataUrl;
+
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+        video.classList.add('hidden');
+        btnCapture.classList.add('hidden');
+        btnRetake.classList.remove('hidden');
+
+        return dataUrl;
+      }
+
+      function retake() {
+        const { video, preview, btnCapture, btnRetake } = getEls();
+        capturedBase64 = '';
+        preview.classList.add('hidden');
+        video.classList.remove('hidden');
+        btnCapture.classList.remove('hidden');
+        btnRetake.classList.add('hidden');
+
+        if (!stream) start();
+      }
+
+      window.addEventListener('beforeunload', stop);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stop();
+        } else if (document.getElementById('photoPreview')?.classList.contains('hidden')) {
+          start();
+        }
+      });
+
+      return { start, stop, capture, retake };
+    })();
+
+    function startCamera() { PresensiCamera.start(); }
+    function capturePhoto() { PresensiCamera.capture(); }
+    function retakePhoto() { PresensiCamera.retake(); }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => PresensiCamera.start(), 250);
+    });
   </script>
 </body>
 </html>
